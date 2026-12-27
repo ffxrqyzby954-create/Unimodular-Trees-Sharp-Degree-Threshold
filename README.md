@@ -1,6 +1,6 @@
 # The sharp degree threshold for growth of unimodular trees
 
-Zhouding Liu · 27 December 2026 · AI-assisted research preprint without independent peer review.
+Zhouding Liu · 27 December 2026 · Research preprint without independent peer review.
 
 [Manuscript](Degrees.pdf) · [LaTeX](Degrees.tex) · [Machine-readable theorem](result.json) · [Citation](CITATION.cff)
 
