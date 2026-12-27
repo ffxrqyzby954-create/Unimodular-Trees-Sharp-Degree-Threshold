@@ -1,0 +1,243 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.02in,includeheadfoot,headheight=12pt,headsep=7pt,footskip=15pt]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\setlength{\footskip}{11pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\de}{\mathrm d}
+\newcommand{\lo}{\underline{\gamma}}
+\newcommand{\hi}{\overline{\gamma}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\author{Zhouding Liu}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Zhouding Liu}}
+\title[The degree threshold for growth]{The sharp degree threshold for growth of unimodular trees}
+\subjclass[2020]{Primary 05C05, 60C05. Secondary 05C80, 60D05}
+\keywords{Unimodular random rooted tree, growth dichotomy, minimum degree, infinitely many ends, mass transport}
+\hypersetup{pdftitle={The sharp degree threshold for growth of unimodular trees},
+pdfkeywords={Abert Fraczyk Hayes Question 1, Kaimanovich, growth rate, degree threshold, 24-AOP1745}}
+\begin{document}
+\begin{abstract}
+Let $2\le m\le b$ be integers. Every unimodular random tree with degrees in $[m+1,b+1]$ has
+an exponential growth rate almost surely if and only if $b\le m^2$. The positive direction follows
+from the growth dichotomy of \'Ab\'ert, Fr\k{a}czyk and Hayes. For the converse we construct
+infinitely ended trees with specified lower and upper growth rates. In particular, six is the
+smallest maximum degree permitting failure of growth at minimum degree three.
+\end{abstract}
+\maketitle
+
+\section{The threshold}
+For a tree $T$ write $g_-$ and $g_+$ for the lower and upper limits of $|B_T(x,n)|^{1/n}$,
+where $B_T(x,n)$ is the ball in graph distance. A bounded change in the radius suffices to change the
+center, so these numbers are independent of $x$. We say that growth exists if $g_-=g_+$.
+A random rooted tree is unimodular when the expected mass sent from the root equals the expected mass
+received there for every nonnegative isomorphism-invariant Borel transport on ordered vertex pairs.
+
+Kaimanovich's question on existence of growth for unimodular random graphs has a negative answer
+already for one-ended trees \cite{T}. \'Ab\'ert, Fr\k{a}czyk and Hayes \cite[Question 1]{AFH}
+asked about trees with infinitely many ends. Two companion notes give counterexamples using finite
+decorations \cite{Spine} and without leaves \cite{Leaf}. Here we determine exactly which pairs of
+minimum and maximum degree bounds above two force growth. In this range every tree has infinitely
+many ends and positive edge expansion. Indeed a finite connected vertex set $F$ has
+$2+\sum_{x\in F}(\deg(x)-2)$ boundary edges. The proof below is self-contained apart from the
+positive direction of the threshold.
+
+\begin{theorem}\label{thm}
+Let $2\le m\le b$ be integers. Every unimodular random rooted tree of degrees between $m+1$
+and $b+1$ has growth almost surely if and only if $b\le m^2$.
+When $b>m^2$, set $\delta=\log_b m$. For any
+\begin{equation}\label{range}
+ \delta<q<1/2,\qquad q<v\le\frac{2q-\delta}{1+2q-2\delta},
+\end{equation}
+there is an ergodic example with $g_-=b^q$ and $g_+=b^v$, attaining both degree bounds.
+\end{theorem}
+
+\begin{proof}[The positive direction]
+Branching gives $g_-\ge m$. If $b\le m^2$, failure would entail $g_+>m\ge\sqrt b$,
+which is excluded by \cite[Theorem A]{AFH}.
+\end{proof}
+
+In the other direction the interval in \eqref{range} is nonempty because its length is
+$(1-2q)(q-\delta)/(1+2q-2\delta)$. For example, when $m=2$, $b=5$ we can take
+$q=23/50$ and $v=461/1000$. The sharpness assertion is about the degree bounds.
+We do not assert that \eqref{range} describes all attainable pairs of growth rates.
+
+Our examples use the connecting regions in \cite{Leaf} with two refinements. First, the last part
+of a complete traversal is forced. Second, a path starting at a tip has already paid for access to
+its own finite branching tree. Counting its possible endpoints according to their common ancestor
+with that tip saves an exponential factor. Both estimates matter when the allowed degree range is narrow.
+
+\section{The network of types}
+Put $s=b^q$, $a=v/(1-v)$ and choose $\theta$ such that
+\begin{equation}\label{theta}
+ \frac{a(1-2q)}{2q-\delta}\le\theta\le\frac{2q-a}{\delta}.
+\end{equation}
+Indeed \eqref{range} gives $a\le(2q-\delta)/(1-\delta)$, exactly the compatibility condition.
+In particular $\theta>0$. Let $J$ be a sufficiently large positive integer and define
+\[
+ f(t)=\frac{(2q-\delta)t-3\log_b(1+t/J)}{1-\delta},\qquad
+ P_h=m^h(b/m)^{\lfloor f(h)\rfloor},\qquad c_h=P_h/P_{h-1}\quad(h\ge1),
+\]
+using $P_0=1$. Since $0<\inf f'\le\sup f'<1$ on $[0,\infty)$, each $c_h$ is $m$ or $b$,
+and both occur with bounded gaps. We have
+\begin{equation}\label{prod}
+ P_h\asymp s^{2h}(h+1)^{-3}.
+\end{equation}
+Choose a sequence $\mathcal H=\{h_i:i\ge1\}$ among levels with $c_h=m$ such that
+$h_{i+1}/h_i\to\infty$. For $h\in\mathcal H$ put
+\[
+ k_h=\max\{0,\lfloor ah-\sqrt h\rfloor\},\qquad H_h=M+\lceil\theta h\rceil .
+\]
+Here $M\ge1$ is an integer chosen later. Put $H_0=M$.
+
+Specify neighbor counts as follows and unfold them into a tree, always subtracting the edge to the
+parent from the prescribed counts of a newly reached vertex.
+\begin{enumerate}
+\item A level-$h$ vertex has one neighbor at level $h+1$ and, if $h\ge1$, $c_h$ children at level $h-1$.
+At every height $h\in\mathcal H$ give each such vertex one more child, the root of a full $b$-ary
+tree of depth $k_h$. Use types $(h,j)$ for its vertices at depth $j$, $0\le j\le k_h$.
+Call the resulting connected pieces components.
+\item Each tip at depth $k_h$ is a port of index $h$. Each level-zero vertex is a port of index zero.
+At a port of index $h$ start a full $m$-ary tree of depth $H_h$, with types distinguished by index and
+generation. At generation $H_h$ prescribe $m$ additional neighbors of that same type. These rules
+are applied by unfolding, so no cycle is introduced. Call these extra trees with their same-type edges
+the connecting regions.
+\end{enumerate}
+At a level where a branch is attached the degree is $m+2\le b+1$. The ports and all new vertices
+in the connecting regions have degree $m+1$. The remaining degrees are $m+1$ or $b+1$.
+
+To root this tree, use weights $1/P_h$ for level $h$ and $b^j/P_h$ for type $(h,j)$.
+For a port type of weight $w$ give generation $l$ in its connecting region weight $m^l w$.
+If $n_{ij}$ is the neighbor count from type $i$ to type $j$ and $\pi_i$ the weight of $i$,
+then $\pi_i n_{ij}=\pi_j n_{ji}$. The total weight is finite. In addition to the convergent
+sum of the level weights and the fixed cost at zero we need only bound
+\begin{equation}\label{finite}
+ \sum_{h\in\mathcal H}\frac{b^{k_h}m^{H_h}}{P_h}
+ \le C_M\sum_{h\in\mathcal H}(1+h)^3 b^{(a+\delta\theta-2q)h-\sqrt h}<\infty ,
+\end{equation}
+by the right inequality of \eqref{theta}, increasing the constant for finitely many small heights.
+
+Choose the root type proportionally to its weight. The typed unrooted tree is fixed because the
+prescribed neighbors determine every successive generation on rerooting. For any path type string
+$i_0,\ldots,i_n$ with allowed steps, the mass of paths with that string is proportional to
+\[
+ \pi_{i_0}\prod_{j=0}^{n-1} n_{i_j i_{j+1}}
+ \prod_{j=1}^{n-1}\left(1-\frac{\ind_{\{i_{j-1}=i_{j+1}\}}}{n_{i_j i_{j+1}}}\right).
+\]
+The second product excludes immediate reversals. Its nontrivial factors are unchanged under path reversal,
+and balance reverses the first product with the initial weight. The string fixes all off-path branches
+up to isomorphism. Summing over strings proves the mass transport principle, also after erasing the types.
+Ergodicity follows from the deterministic unrooted tree.
+
+\section{Two distance savings}
+Weight a path of length $r$ by $s^{-r}$. We count simple paths.
+A complete passage through a connecting region begins at a port and ends at the next port, necessarily of
+the same index. It costs at least $2H_h+1$ steps. For a fixed length $r$ its first $r-H_h$ steps have
+at most $m^{r-H_h}$ choices, and the last $H_h$ steps must follow the unique predecessor at each generation.
+The combined weight of complete passages from one port is therefore at most
+\begin{equation}\label{R}
+ R_h=C(m/s^2)^{H_h}.
+\end{equation}
+Indeed sum $m^{r-H_h}s^{-r}$ over $r\ge2H_h+1$, using $s>m$.
+All paths stopping in the region before reaching another port have total weight at most
+$\sum_{r\ge0}(m/s)^r$, uniformly in $h$.
+
+We next count paths inside a single component. From a level-zero vertex the weighted count of
+level-$h$ endpoints is at most
+\[
+ \sum_{l\ge h}(P_l/P_h)s^{h-2l}\le C(1+h)s^{-h}=:D_h .
+\]
+This follows by ascending to level $l$ and descending to $h$, then using \eqref{prod}.
+For type $(h,j)$ the corresponding bound is $D_h b^j s^{-1-j}$. We enlarge $C$ when necessary.
+
+\begin{lemma}\label{tip}
+From an entry port of index $i$ in a component, both of these bounds hold multiplied by
+\[
+             U_0=1,\qquad U_i=s^{i-1-k_i}\quad(i>0).
+\]
+\end{lemma}
+\begin{proof}
+For $i>0$, endpoints outside the entry port's own attached tree require $1+k_i$ steps to its
+attachment vertex at level $i$. A level-zero descendant of that vertex is $i$ steps away,
+so the triangle inequality gives the stated multiplier.
+For endpoints of depth $j$ inside the entry tree, split according to the depth $l$ of their last
+common ancestor with the entry tip. Their weight is at most
+\[
+ \sum_{l=0}^j b^{j-l}s^{-k_i-j+2l}
+ \le (1-s^2/b)^{-1} b^j s^{-k_i-j}.
+\]
+This is bounded by $U_i D_i b^j s^{-1-j}$ if $C\ge s^2/(1-s^2/b)$. The strict
+inequality $s^2<b$ makes this estimate uniform.
+\end{proof}
+
+\section{Iteration and growth}
+Let $F_0=D_0$ and $F_h=D_h b^{k_h}s^{-1-k_h}$ for $h\in\mathcal H$.
+Charge an arrival after a complete passage its path weight times $U_i$ at the new port of index $i$.
+By Lemma~\ref{tip} and \eqref{R}, the sum of charges after one further complete passage is bounded
+by the incoming charge times
+\[
+ \rho=\sum_{h\in\{0\}\cup\mathcal H} F_h R_h U_h .
+\]
+For $h>0$ the summand is at most
+\[
+ C'(1+h)(m/s^2)^M\,
+ b^{\left[a(1-2q)-(2q-\delta)\theta\right]h-(1-2q)\sqrt h}.
+\]
+The left side of \eqref{theta} makes this summable. Since $m/s^2<1$, fix $M$ large enough to
+have $\rho<1$. The constants in the path bounds are independent of $M$.
+Starting at a level-zero vertex $x$ with charge one, the sum of all arrival charges is at most
+$(1-\rho)^{-1}$, including the initial one.
+
+After its final complete passage a path can stop in the next component or make an unfinished passage
+from one of its ports. The uniform unfinished-passage estimate and Lemma~\ref{tip} give
+\[
+ |B_T(x,n)|\le C''s^n
+ \left(1+\sum_{\substack{h\in\mathcal H\\h+1\le n}} (1+h)s^{-h}
+ \sum_{j=0}^{\min\{k_h,n-h-1\}} (b/s)^j\right).
+\]
+Indeed the level weights $D_h$ are summable. For the cutoffs assign value $h$ on level $h$,
+value $h+1+j$ on type $(h,j)$, and the common port value throughout each connecting region.
+This is a $1$-Lipschitz function vanishing at $x$. Hence the cutoffs apply regardless of the entry port.
+
+The ancestor of $x$ at height $\lfloor n/2\rfloor$ has $P_{\lfloor n/2\rfloor}$ level-zero descendants
+in the ball, so $g_-\ge s$. Along $n=\lfloor\sqrt{h_i h_{i+1}}\rfloor$ all accessible selected heights are
+$o(n)$ and the parenthesis is $\exp(o(n))$, proving $g_-=s$. Since $j\le ah$,
+we have $j\le v(h+j)$. Each summand including $s^n$ thus costs at most a polynomial times $b^{vn}$,
+and there are only polynomially many summands. Finally the ancestor at any $h\in\mathcal H$ gives access
+to $b^{k_h}$ tips by time $h+1+k_h$. Their limiting exponent is $a/(1+a)=v$.
+This proves the converse and completes Theorem~\ref{thm}. \hfill$\square$
+
+\medskip
+\noindent\textit{Research note.} This AI-assisted preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{Spine} Z. Liu, \emph{How much can finite branches increase the growth of a unimodular tree?}
+\href{https://github.com/ffxrqyzby954-create/Unimodular-Tree-Spine-Growth}{Companion preprint}, 2026.
+\bibitem{Leaf} Z. Liu, \emph{Leafless unimodular trees without an exponential growth rate},
+\href{https://github.com/ffxrqyzby954-create/Leafless-Unimodular-Tree-Growth}{companion preprint}, 2026.
+\bibitem{AFH} M. \'Ab\'ert, M. Fr\k{a}czyk and B. Hayes,
+\emph{Growth dichotomy for unimodular random rooted trees},
+Ann. Probab. \textbf{53} (2025), 1627--1644.
+\href{https://doi.org/10.1214/24-AOP1745}{doi:10.1214/24-AOP1745}.
+\href{https://arxiv.org/abs/2312.04611}{arXiv:2312.04611}.
+\bibitem{T} \'A. Tim\'ar, \emph{A stationary random graph of no growth rate},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{50} (2014), 1161--1164.
+\href{https://doi.org/10.1214/13-AIHP563}{doi:10.1214/13-AIHP563}.
+\end{thebibliography}
+\end{document}

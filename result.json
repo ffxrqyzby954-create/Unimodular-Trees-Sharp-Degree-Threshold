@@ -1,0 +1,44 @@
+{
+  "repo": "Unimodular-Trees-Sharp-Degree-Threshold",
+  "title": "The sharp degree threshold for growth of unimodular trees",
+  "description": "Ábert–Frączyk–Hayes Question 1 (Ann. Probab. 2025). Degrees in [m+1,b+1] with m >= 2 force existence of exponential growth for unimodular trees exactly when b <= m². AI-assisted preprint.",
+  "question": "Growth dichotomy for unimodular random rooted trees, Section 7, Question 1 on infinitely many ends. Sharp minimum and maximum degree criterion.",
+  "result": "For integers 2 <= m <= b, all unimodular random rooted trees with degrees in [m+1,b+1] have growth a.s. if and only if b <= m^2. The sufficiency is a consequence of AFH Theorem A. The converse construction realizes distinct prescribed lower and upper rates; in particular degrees 3 through 6 suffice.",
+  "source_doi": "10.1214/24-AOP1745",
+  "source_arxiv": "2312.04611",
+  "keywords": [
+    "unimodular random rooted tree",
+    "sharp degree threshold",
+    "minimum degree",
+    "growth dichotomy",
+    "exponential growth rate",
+    "infinitely many ends",
+    "Abert Fraczyk Hayes Question 1",
+    "Kaimanovich growth problem",
+    "nonamenable tree",
+    "mass transport principle"
+  ],
+  "topics": [
+    "probability",
+    "random-trees",
+    "unimodular-random-graphs",
+    "growth-rate",
+    "nonamenability",
+    "graph-theory",
+    "infinite-graphs",
+    "preprint"
+  ],
+  "msc2020": [
+    "05C05",
+    "60C05",
+    "05C80",
+    "60D05"
+  ],
+  "author": "Zhouding Liu",
+  "date": "2026-12-27",
+  "version": "1.0.0",
+  "status": "AI-assisted preprint. No independent peer review. No priority certification.",
+  "manuscript": "Degrees.pdf",
+  "source": "Degrees.tex",
+  "checks": "check.py"
+}
